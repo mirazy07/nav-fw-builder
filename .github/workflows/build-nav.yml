@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,4 +24,10 @@ jobs:
         with:
           name: nav-3.5b-merged
           path: build/merged-binary.bin
+          if-no-files-found: error
+      - name: Upload ELF
+        uses: actions/upload-artifact@v4
+        with:
+          name: nav-elf
+          path: build/xiaozhi.elf
           if-no-files-found: error
