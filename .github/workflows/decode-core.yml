@@ -1,0 +1,27 @@
+name: Decode Core
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.1
+    steps:
+      - name: Checkout repo files
+        run: git clone --depth 1 https://github.com/mirazy07/nav-fw-builder.git repo
+      - name: Download ELF artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: nav-elf
+          run-id: 51633127219
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: elfout
+      - name: Decode core dump
+        shell: bash
+        run: |
+          source "$IDF_PATH/export.sh"
+          ls -la repo/diag elfout
+          python $IDF_PATH/components/espcoredump/espcoredump.py --chip esp32s3 info_corefile --core repo/diag/core.bin --core-format auto elfout/xiaozhi.elf || python $IDF_PATH/components/espcoredump/espcoredump.py --chip esp32s3 info_corefile --core repo/diag/core.bin --core-format elf elfout/xiaozhi.elf || python $IDF_PATH/components/espcoredump/espcoredump.py --chip esp32s3 info_corefile --core repo/diag/core.bin --core-format raw elfout/xiaozhi.elf
