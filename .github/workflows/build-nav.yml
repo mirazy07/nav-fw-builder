@@ -1,0 +1,26 @@
+name: Build Nav Firmware (3.5B)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.1
+    steps:
+      - name: Checkout nav source
+        shell: bash
+        run: |
+          git clone --depth 1 --branch nav-3.5b https://github.com/mirazy07/xiaozhi-esp32.git .
+      - name: Build 3.5B
+        shell: bash
+        run: |
+          source "$IDF_PATH/export.sh"
+          python scripts/build.py waveshare/esp32-s3-touch-lcd-3.5b --language zh-CN --wake-word "custom:tan lu xian feng:探路先锋"
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: nav-3.5b-merged
+          path: build/merged-binary.bin
+          if-no-files-found: error
