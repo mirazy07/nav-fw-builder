@@ -22,5 +22,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nav-3.5b-merged
-          path: build/merged-binary.bin
+          path: |
+            build/merged-binary.bin
+            build/xiaozhi.elf
           if-no-files-found: error
