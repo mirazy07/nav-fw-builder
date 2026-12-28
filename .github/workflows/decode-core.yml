@@ -16,7 +16,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: nav-elf
-          run-id: 52134952433
+          run-id: 52203867885
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: elfout
       - name: Decode core dump
