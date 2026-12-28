@@ -16,12 +16,11 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: nav-elf
-          run-id: 51635170617
+          run-id: 52134952433
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: elfout
       - name: Decode core dump
         shell: bash
         run: |
           source "$IDF_PATH/export.sh"
-          ls -la repo/diag elfout
           python $IDF_PATH/components/espcoredump/espcoredump.py --chip esp32s3 info_corefile --core repo/diag/core.bin --core-format auto elfout/xiaozhi.elf || python $IDF_PATH/components/espcoredump/espcoredump.py --chip esp32s3 info_corefile --core repo/diag/core.bin --core-format elf elfout/xiaozhi.elf || python $IDF_PATH/components/espcoredump/espcoredump.py --chip esp32s3 info_corefile --core repo/diag/core.bin --core-format raw elfout/xiaozhi.elf
